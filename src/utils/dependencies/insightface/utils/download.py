@@ -52,6 +52,14 @@ def download_file(url, path=None, overwrite=False, sha1_hash=None):
     str
         The file path of the downloaded file.
     """
+    # HARDENED: network downloads are disabled in this offline build. All required
+    # model weights must already be present locally (e.g. under pretrained_weights/).
+    raise RuntimeError(
+        "Offline mode: insightface model download is disabled. "
+        "Expected a local model file but it was missing: %s (url was %s). "
+        "Place the required weights locally instead of downloading." % (path, url)
+    )
+
     if path is None:
         fname = url.split('/')[-1]
     else:

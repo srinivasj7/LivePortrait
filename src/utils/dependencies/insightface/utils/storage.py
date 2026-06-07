@@ -4,7 +4,8 @@ import os.path as osp
 import zipfile
 from .download import download_file
 
-BASE_REPO_URL = 'https://github.com/deepinsight/insightface/releases/download/v0.7'
+# HARDENED: download URL neutralized for offline mode (downloads are disabled in download_file()).
+BASE_REPO_URL = ''
 
 def download(sub_dir, name, force=False, root='~/.insightface'):
     _root = os.path.expanduser(root)

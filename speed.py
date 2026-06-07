@@ -6,6 +6,14 @@ Benchmark the inference speed of each module in LivePortrait.
 TODO: heavy GPT style, need to refactor
 """
 
+import os
+# Disable anonymous telemetry/analytics and force offline mode (no data leaves this machine).
+# MUST be set before importing huggingface/torch/insightface.
+os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 import torch
 torch._dynamo.config.suppress_errors = True  # Suppress errors and fall back to eager execution
 

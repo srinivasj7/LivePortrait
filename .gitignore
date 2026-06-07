@@ -28,6 +28,21 @@ gradio_temp/**
 ffmpeg/
 LivePortrait_env/
 
+# Claude Code session files
+.claude/
+
+# Model weights (audio processor)
+pretrained_weights/audio_processor/
+
+# Data processing outputs / run logs
+data/
+processed_video/
+processed_MEAD/
+processed_HEAD/
+logs/
+**/kp_sequences/
+statistic.pt
+
 # XPose build files
 src/utils/dependencies/XPose/models/UniPose/ops/build
 src/utils/dependencies/XPose/models/UniPose/ops/dist

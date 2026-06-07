@@ -22,7 +22,8 @@ _model_sha1 = {
     ]
 }
 
-base_repo_url = 'https://insightface.ai/files/'
+# HARDENED: download URL neutralized for offline mode (downloads are disabled in download_file()).
+base_repo_url = ''
 _url_format = '{repo_url}models/{file_name}.zip'
 
 
