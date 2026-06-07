@@ -5,6 +5,12 @@ The entrance of the gradio for animal
 """
 
 import os
+# Disable anonymous telemetry/analytics and force offline mode (no data leaves this machine).
+# MUST be set before importing gradio/huggingface/torch.
+os.environ["GRADIO_ANALYTICS_ENABLED"] = "False"
+os.environ["HF_HUB_DISABLE_TELEMETRY"] = "1"
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
 import tyro
 import subprocess
 import gradio as gr
@@ -82,7 +88,7 @@ output_video_concat_i2v = gr.Video(autoplay=False)
 output_video_i2v_gif = gr.Image(type="numpy")
 
 
-with gr.Blocks(theme=gr.themes.Soft(font=[gr.themes.GoogleFont("Plus Jakarta Sans")])) as demo:
+with gr.Blocks(theme=gr.themes.Soft(font=["Plus Jakarta Sans", "sans-serif"]), analytics_enabled=False) as demo:
     gr.HTML(load_description(title_md))
 
     gr.Markdown(load_description("assets/gradio/gradio_description_upload_animal.md"))
@@ -244,6 +250,6 @@ with gr.Blocks(theme=gr.themes.Soft(font=[gr.themes.GoogleFont("Plus Jakarta San
 
 demo.launch(
     server_port=args.server_port,
-    share=args.share,
+    share=False,  # hardened: never create a public Gradio relay tunnel (no data leaves this machine)
     server_name=args.server_name
 )
