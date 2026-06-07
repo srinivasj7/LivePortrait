@@ -28,6 +28,12 @@ gradio_temp/**
 ffmpeg/
 LivePortrait_env/
 
+# Claude Code session files
+.claude/
+
+# Model weights (audio processor)
+pretrained_weights/audio_processor/
+
 # Data processing outputs / run logs
 data/
 processed_video/
