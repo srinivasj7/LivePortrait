@@ -1,3 +1,20 @@
+# coding: utf-8
+
+"""
+Keypoint extraction over an arbitrary video directory tree.
+
+Adapted from `process_data_MEAD.py` in:
+    LivePortrait-AudioDriven by Hekenye
+    https://github.com/Hekenye/LivePortrait-AudioDriven
+    Licensed under the MIT License
+    Copyright (c) 2024 Kuaishou Visual Generation and Interaction Center
+
+Changes from the original: removes the subject/emotion/angle filtering and the
+paired-audio requirement, walks any directory depth, mirrors the input folder
+structure into the output, adds resumability and streaming mean/std statistics,
+and forces offline mode (no telemetry / no network).
+"""
+
 import argparse
 import os
 # Disable anonymous telemetry/analytics and force offline mode (no data leaves this machine).

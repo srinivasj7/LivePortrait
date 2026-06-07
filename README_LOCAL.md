@@ -130,3 +130,43 @@ tail -f logs/process_head.log     # watch progress
 # emotions: angry, contempt, disgusted, fear, happy, neutral, sad, surprised
 # levels:   level_1, level_2, level_3
 ```
+
+---
+
+## 4. Credits
+
+- **LivePortrait** — the base portrait-animation framework.
+  https://github.com/KwaiVGI/LivePortrait
+- **LivePortrait-AudioDriven** by **Hekenye** — `process_data_HEAD.py` is adapted from
+  `process_data_MEAD.py` in this project (audio-driven extension of LivePortrait).
+  https://github.com/Hekenye/LivePortrait-AudioDriven
+
+`process_data_MEAD.py` / `process_data_HEAD.py` derive from LivePortrait-AudioDriven, which
+is distributed under the **MIT License**:
+
+```
+MIT License
+
+Copyright (c) 2024 Kuaishou Visual Generation and Interaction Center
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+> Note: the upstream license also flags that the bundled InsightFace models are for
+> non-commercial research use only — replace them for commercial use.
