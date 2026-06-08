@@ -1,0 +1,6 @@
+# Extra deps for audio-driven training (install into the LivePortrait conda env,
+# on top of requirements.txt). Already present in env: tyro==0.8.5, decord==0.6.0.
+accelerate==1.7.0
+einops==0.8.1
+torchdiffeq==0.2.5
+tensorboard
